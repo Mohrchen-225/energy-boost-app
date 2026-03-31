@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Energy Boost · Tägliche Inspiration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #FEF9E6 0%, #FFF3E0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 56px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255,215,170,0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+            padding: 32px 28px 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header p {
+            color: rgba(255,255,240,0.9);
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 32px 28px 40px;
+        }
+
+        /* Suchfeld */
+        .search-area {
+            margin-bottom: 32px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        #suggestionInput {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 1.1rem;
+            border: 2px solid #FFE0B5;
+            border-radius: 60px;
+            background: white;
+            outline: none;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: #4A3B2A;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        #suggestionInput:focus {
+            border-color: #FF8C42;
+            box-shadow: 0 4px 14px rgba(255,140,66,0.2);
+        }
+
+        /* Auto-Suggest Liste */
+        .suggestions-list {
+            background: white;
+            border-radius: 28px;
+            margin-top: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid #FFE0B5;
+            overflow: hidden;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .suggestion-item {
+            padding: 14px 24px;
+            cursor: pointer;
+            transition: all 0.15s;
+            border-bottom: 1px solid #FFF0E0;
+            font-size: 1rem;
+            color: #4A3B2A;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            background: #FFF7E8;
+            padding-left: 32px;
+        }
+
+        .suggestion-emoji {
+            font-size: 1.4rem;
+        }
+
+        /* Aktive Auswahl / Karte */
+        .active-suggestion-card {
+            background: linear-gradient(125deg, #FFF9F0 0%, #FFF5E8 100%);
+            border-radius: 40px;
+            padding: 28px;
+            margin-top: 24px;
+            border: 1px solid #FFDEB0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: all 0.25s;
+        }
+
+        .active-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #E67E22;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .active-description {
+            font-size: 1.1rem;
+            line-height: 1.45;
+            color: #2C3E2F;
+            margin-bottom: 20px;
+        }
+
+        .energy-badge {
+            display: inline-block;
+            background: #FFE0B5;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #B45F2B;
+            letter-spacing: 0.3px;
+        }
+
+        .random-btn {
+            background: #FF8C42;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            margin-top: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .random-btn:hover {
+            background: #E6732E;
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 28px 28px;
+            font-size: 0.7rem;
+            color: #BBAA8A;
+            border-top: 1px solid #FFE8D0;
+        }
+
+        @media (max-width: 550px) {
+            .card { border-radius: 32px; }
+            .header h1 { font-size: 1.5rem; }
+            .active-title { font-size: 1.3rem; }
+            .active-description { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header">
+        <h1>
+            <span>⚡</span> Energy Boost <span>✨</span>
+        </h1>
+        <p>10 kraftvolle Impulse · Vitalität · Begeisterung</p>
+    </div>
+
+    <div class="content">
+        <div class="search-area">
+            <div class="input-wrapper">
+                <input type="text" id="suggestionInput" placeholder="✨ z. B.  kraft, freude, energie ..." autocomplete="off">
+            </div>
+            <div id="suggestionsList" class="suggestions-list" style="display: none;"></div>
+        </div>
+
+        <!-- Hier wird die aktuelle Inspiration angezeigt -->
+        <div id="activeCard" class="active-suggestion-card">
+            <div class="active-title">
+                <span>🌞</span> Deine Inspiration
+            </div>
+            <div class="active-description">
+                Tippe ein Stichwort oder klicke auf eine der Vorschläge – lass dich überraschen!
+            </div>
+            <div class="energy-badge">⭐ 10 Impulse geladen</div>
+        </div>
+
+        <button id="randomBtn" class="random-btn">
+            🎲 Zufällige Inspiration
+        </button>
+    </div>
+    <footer>
+        ✨ Jeder Tag eine neue Energie · Vitalität & Begeisterung
+    </footer>
+</div>
+
+<script>
+    // ========== 10 SUGGESTIONEN für einen großartigen Tag ==========
+    const suggestions = [
+        {
+            keyword: "kraft",
+            title: "💪 Innere Kraft entfesseln",
+            description: "Atme tief durch. Spüre die Energie, die in dir schlummert – sie ist größer als jeder Zweifel. Heute nutzt du sie für einen mutigen Schritt."
+        },
+        {
+            keyword: "freude",
+            title: "😊 Freude als Kompass",
+            description: "Frage dich: Was macht mir jetzt Freude? Folge dieser Spur. Freude ist die reinste Form von Energie."
+        },
+        {
+            keyword: "vitalität",
+            title: "🌿 Vitalität tanken",
+            description: "Geh hinaus, spüre die Sonne oder den Wind. Trinke Wasser, bewege deinen Körper. Vitalität ist dein natürlicher Zustand."
+        },
+        {
+            keyword: "begeisterung",
+            title: "🔥 Begeisterung wecken",
+            description: "Tu heute etwas, das dich wirklich begeistert. Begeisterung ist ansteckend – für dich und dein Umfeld."
+        },
+        {
+            keyword: "fokus",
+            title: "🎯 Fokus = Energie",
+            description: "Setze eine klare Priorität für heute. Wo dein Fokus hingeht, fließt deine Kraft."
+        },
+        {
+            keyword: "dankbarkeit",
+            title: "🙏 Dankbarkeit öffnet",
+            description: "Nenne drei Dinge, für die du heute dankbar bist. Dankbarkeit wandelt Spannung in Gelassenheit und Energie."
+        },
+        {
+            keyword: "mut",
+            title: "🦁 Mut zum Sein",
+            description: "Was würdest du tun, wenn du nicht scheitern könntest? Geh einen Schritt in diese Richtung. Mut wächst mit jeder Handlung."
+        },
+        {
+            keyword: "leichtigkeit",
+            title: "🍃 Leichtigkeit leben",
+            description: "Erlaube dir heute, Dinge loszulassen, die schwer machen. Leichtigkeit schafft Raum für Begeisterung."
+        },
+        {
+            keyword: "verbindung",
+            title: "💞 Echte Verbindung",
+            description: "Lächle jemandem zu, höre wirklich zu. Verbindung nährt die Seele und gibt Energie zurück."
+        },
+        {
+            keyword: "neugier",
+            title: "🔍 Neugier weckt Wunder",
+            description: "Stell dir vor, du siehst heute alles zum ersten Mal. Neugier macht den Alltag lebendig und frisch."
+        }
+    ];
+
+    // Zusätzliche Schlüsselwörter für besseres Auto-Suggest (Mapping)
+    const keywordMap = {
+        "energie": "kraft",
+        "energisch": "kraft",
+        "stark": "kraft",
+        "glück": "freude",
+        "lachen": "freude",
+        "fitness": "vitalität",
+        "gesundheit": "vitalität",
+        "feuer": "begeisterung",
+        "leidenschaft": "begeisterung",
+        "konzentration": "fokus",
+        "klarheit": "fokus",
+        "dank": "dankbarkeit",
+        "vertrauen": "mut",
+        "courage": "mut",
+        "entspannung": "leichtigkeit",
+        "freiheit": "leichtigkeit",
+        "freundschaft": "verbindung",
+        "liebe": "verbindung",
+        "entdecken": "neugier",
+        "wissen": "neugier"
+    };
+
+    const suggestionListEl = document.getElementById('suggestionsList');
+    const inputField = document.getElementById('suggestionInput');
+    const activeCard = document.getElementById('activeCard');
+
+    // Hilfsfunktion: Inspiration nach Keyword anzeigen
+    function showSuggestionByKeyword(keyword) {
+        let normalized = keyword.toLowerCase().trim();
+        // Mapping anwenden (falls Synonym)
+        if (keywordMap[normalized]) {
+            normalized = keywordMap[normalized];
+        }
+        const found = suggestions.find(s => s.keyword === normalized);
+        if (found) {
+            displayActiveSuggestion(found);
+        } else {
+            // Falls kein exakter Treffer, versuche Teilwort-Matching (optional)
+            const partial = suggestions.find(s => s.keyword.includes(normalized) || normalized.includes(s.keyword));
+            if (partial) displayActiveSuggestion(partial);
+            else {
+                // Fallback: zufällige Inspiration
+                const random = suggestions[Math.floor(Math.random() * suggestions.length)];
+                displayActiveSuggestion(random);
+            }
+        }
+        // Eingabefeld leeren und Vorschläge schließen
+        inputField.value = '';
+        suggestionListEl.style.display = 'none';
+    }
+
+    function displayActiveSuggestion(suggestion) {
+        activeCard.innerHTML = `
+            <div class="active-title">
+                <span>✨</span> ${suggestion.title}
+            </div>
+            <div class="active-description">
+                ${suggestion.description}
+            </div>
+            <div class="energy-badge">🔥 ${suggestion.keyword} · Energie geladen</div>
+        `;
+    }
+
+    // Auto-Suggest: Filtert Vorschläge basierend auf Eingabe
+    function updateSuggestions(query) {
+        const lowerQuery = query.toLowerCase().trim();
+        if (lowerQuery === "") {
+            suggestionListEl.style.display = "none";
+            return;
+        }
+
+        // Direkte Keyword-Treffer + Synonym-Mapping
+        let matched = suggestions.filter(s => 
+            s.keyword.includes(lowerQuery) || 
+            s.title.toLowerCase().includes(lowerQuery) ||
+            s.description.toLowerCase().includes(lowerQuery)
+        );
+        
+        // Falls nichts matcht, versuche über Synonym-Map
+        if (matched.length === 0 && keywordMap[lowerQuery]) {
+            const mappedKeyword = keywordMap[lowerQuery];
+            matched = suggestions.filter(s => s.keyword === mappedKeyword);
+        }
+
+        if (matched.length === 0) {
+            suggestionListEl.style.display = "none";
+            return;
+        }
+
+        // Liste rendern
+        suggestionListEl.innerHTML = matched.map(s => `
+            <div class="suggestion-item" data-keyword="${s.keyword}">
+                <span class="suggestion-emoji">⚡</span>
+                <span><strong>${s.title}</strong><br><span style="font-size:0.85rem; color:#A67B45;">${s.description.substring(0, 70)}…</span></span>
+            </div>
+        `).join('');
+        
+        suggestionListEl.style.display = "block";
+
+        // Click-Event auf Vorschläge
+        document.querySelectorAll('.suggestion-item').forEach(el => {
+            el.addEventListener('click', (e) => {
+                const kw = el.dataset.keyword;
+                const foundSugg = suggestions.find(s => s.keyword === kw);
+                if (foundSugg) {
+                    displayActiveSuggestion(foundSugg);
+                    inputField.value = '';
+                    suggestionListEl.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    // Event: Eingabe im Suchfeld
+    inputField.addEventListener('input', (e) => {
+        updateSuggestions(e.target.value);
+    });
+
+    // Enter-Taste: aktuelle Eingabe als Suchbegriff nutzen
+    inputField.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (inputField.value.trim() !== "") {
+                showSuggestionByKeyword(inputField.value);
+            }
+            suggestionListEl.style.display = 'none';
+        }
+    });
+
+    // Zufalls-Button
+    document.getElementById('randomBtn').addEventListener('click', () => {
+        const randomIndex = Math.floor(Math.random() * suggestions.length);
+        displayActiveSuggestion(suggestions[randomIndex]);
+        inputField.value = '';
+        suggestionListEl.style.display = 'none';
+    });
+
+    // Klick außerhalb: Vorschlagsliste schließen
+    document.addEventListener('click', (e) => {
+        if (!suggestionListEl.contains(e.target) && e.target !== inputField) {
+            suggestionListEl.style.display = 'none';
+        }
+    });
+
+    // Optional: Beim Laden eine zufällige Inspiration anzeigen
+    window.addEventListener('DOMContentLoaded', () => {
+        const randomStart = suggestions[Math.floor(Math.random() * suggestions.length)];
+        displayActiveSuggestion(randomStart);
+    });
+</script>
+</body>
+</html>
